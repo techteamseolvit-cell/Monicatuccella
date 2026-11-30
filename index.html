@@ -133,12 +133,14 @@ nav .btn:after{display:none}
 .auth .num span{color:var(--red);font-weight:300}
 .auth .cap{font-size:20px;line-height:1.55;color:#4a4845;margin-top:24px;max-width:420px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.fact{padding:30px 28px 32px;border-radius:24px;background:#fff;border:1px solid rgba(10,10,10,.06);transition:transform .5s var(--ease),box-shadow .5s,background .4s;position:relative;overflow:hidden}
+.fact{min-width:0;padding:30px 28px 32px;border-radius:24px;background:#fff;border:1px solid rgba(10,10,10,.06);transition:transform .5s var(--ease),box-shadow .5s,background .4s;position:relative;overflow:hidden}
 .fact:hover{transform:translateY(-8px);box-shadow:0 30px 50px -28px rgba(10,10,10,.35)}
 .fact:nth-child(2n){background:var(--blush)}
 .fact .n{font-size:12px;letter-spacing:.14em;color:var(--red);font-weight:600;margin-bottom:34px;display:block}
 .fact b{display:block;font-size:23px;font-weight:500;letter-spacing:-.01em;margin-bottom:8px}
 .fact span.t{font-size:15px;color:#5a5753;line-height:1.55;display:block}
+.fact b,.fact span.t{overflow-wrap:break-word}
+@media(max-width:360px){.fact b,.fact span.t{hyphens:auto;-webkit-hyphens:auto}}
 
 /* PRENSA */
 .press{padding:120px 0;text-align:center}
@@ -196,7 +198,9 @@ nav .btn:after{display:none}
 .bk{display:flex;gap:30px;align-items:flex-start;padding:34px 0;border-top:1px solid rgba(10,10,10,.16)}
 .bk h3{font-size:25px;font-weight:500;letter-spacing:-.015em;margin-bottom:8px}
 .bk p{font-size:15.5px;line-height:1.65;color:#55524e;margin-bottom:22px;max-width:380px}
-.phc{flex:none;width:112px;aspect-ratio:3/4;border:1.5px dashed rgba(10,10,10,.35);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:12px;font-weight:500;color:#555;padding:0 8px;background:rgba(255,255,255,.5)}
+.phc{position:relative;flex:none;width:112px;aspect-ratio:3/4;border:1.5px dashed rgba(10,10,10,.35);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:12px;font-weight:500;color:#555;padding:0 8px;background:rgba(255,255,255,.5)}
+.phc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:10px;z-index:1}
+.phc.has{border:0;background:none;width:150px;color:transparent}
 
 /* TESTIMONIOS */
 .testi{padding:160px 0}
@@ -271,8 +275,10 @@ footer .cols b{color:#fff;font-weight:500;margin-bottom:6px}
 footer .bot{display:flex;justify-content:space-between;font-size:12.5px;color:#77746f;border-top:1px solid rgba(255,255,255,.08);padding-top:28px}
 
 /* WhatsApp-style floating CTA */
-.fab{position:fixed;right:24px;bottom:24px;z-index:40;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .5s,transform .5s var(--ease)}
-.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab{position:fixed;left:50%;bottom:22px;z-index:40;opacity:0;transform:translate(-50%,20px);pointer-events:none;white-space:nowrap;padding:12px 22px;font-size:13.5px;gap:10px;transition:opacity .5s,transform .5s var(--ease),background .3s,box-shadow .3s}
+.fab:after{font-size:15px}
+.fab.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.fab.show:hover{transform:translate(-50%,-2px)}
 
 /* TABLET */
 @media(max-width:1100px){
@@ -303,7 +309,7 @@ footer .bot{display:flex;justify-content:space-between;font-size:12.5px;color:#7
  .auth,.story,.help,.books,.testi{padding:90px 0}
  .auth{padding-top:110px}
  .auth .wrap,.story .wrap,.books .wrap{grid-template-columns:1fr;gap:56px}
- .facts{gap:12px}.fact{padding:22px 18px}.fact .n{margin-bottom:22px}.fact b{font-size:19px}.fact span.t{font-size:13.5px}
+ .facts{gap:12px}.fact{padding:22px 20px}.fact .n{margin-bottom:22px}.fact b{font-size:19px}.fact span.t{font-size:13.5px}
  .press{padding:80px 0}.press h2{font-size:30px}.belt{margin-top:44px}.bi{margin-right:64px;height:46px}
  .bi img.pl-disrupt{height:28px}.bi img.pl-growth{height:44px}.bi img.pl-dweekly{height:22px}.bi img.pl-phustle{height:28px}.bi img.pl-hinformer{height:24px}.bi img.pl-tit{height:27px}
  .story h2,.books h2,.social h2{font-size:38px}
@@ -323,9 +329,16 @@ footer .bot{display:flex;justify-content:space-between;font-size:12.5px;color:#7
  footer .top{flex-direction:column}footer .cols{gap:44px;flex-wrap:wrap}footer .bot{flex-direction:column;gap:10px}
 }
 @media(max-width:560px){
+ .fact{padding:22px 18px}.fact b{font-size:16px}.fact span.t{font-size:13px}
+ .story h2 .mask{white-space:nowrap}.story h2{font-size:clamp(25px,8.6vw,38px)}
+ .card:after{background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.5) 30%,transparent 55%)}
+ .card .cb{padding:12px 14px 16px}.card h3{font-size:15.5px;margin-bottom:5px}
+ .card p{font-size:11px;line-height:1.45;margin-bottom:9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .card .lnk{font-size:11.5px;gap:6px}.card .no{top:12px;left:12px}
+ .fab{bottom:14px;padding:10px 18px;font-size:12.5px;gap:8px}
  .close h2{font-size:35px;max-width:230px}
  .vids{grid-template-columns:1fr;gap:16px}.vid{padding:22px}.play{width:68px;height:68px}
- .card,.cards:hover .card,.cards .card:hover{aspect-ratio:3/5.3}
+ .card,.cards:hover .card,.cards .card:hover{aspect-ratio:3/4.9}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
@@ -424,7 +437,7 @@ footer .bot{display:flex;justify-content:space-between;font-size:12.5px;color:#7
   <h2><span class="mask"><span>Lo que aprendí,</span></span><span class="mask" style="--d:.1s"><span>en tus <i class="serif">manos.</i></span></span></h2>
   <div style="height:56px"></div>
   <div class="bk rv"><div><h3>El Camino Más Rápido al Éxito</h3><p>Un sistema claro para convertir tus metas en resultados en menos tiempo.</p><a class="btn sm" href="https://a.co/d/9qzyZtg" target="_blank" rel="noopener">Quiero el libro</a></div></div>
-  <div class="bk rv" style="--d:.1s"><div class="phc">Próximamente</div><div><h3>Marca Inolvidable</h3><p>Mi próximo libro. Sé de las primeras personas en tenerlo.</p><a class="lnk" href="#lead">Avísame cuando salga</a></div></div>
+  <div class="bk rv" style="--d:.1s"><div class="phc"><img src="assets/libro_proximamente.png" alt="Marca Inolvidable, próximamente" onerror="this.parentNode.classList.remove('has');this.remove()" onload="this.parentNode.classList.add('has')">Próximamente</div><div><h3>Marca Inolvidable</h3><p>Mi próximo libro. Sé de las primeras personas en tenerlo.</p><a class="lnk" href="#lead">Avísame cuando salga</a></div></div>
  </div>
 </div></section>
 
